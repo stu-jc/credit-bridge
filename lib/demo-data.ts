@@ -311,7 +311,7 @@ export const matches: Match[] = [
       "Assessment comparison shows labs, applied project, and final exam in both subjects.",
       "Prerequisite review confirmed compatible programming, statistics, and linear algebra preparation."
     ],
-    approved_at: "2026-04-18",
+    approved_at: new Date("2026-04-18").getTime(),
     approved_by: "UTS FEIT exchange reviewer",
     prior_approval_count: 4,
     recommendation: "strong match",
@@ -467,7 +467,7 @@ export const matches: Match[] = [
       "Assessment comparison shows SQL practice, project or design work, and final exam evidence.",
       "Prior approval was granted after a detailed syllabus confirmed database systems depth."
     ],
-    approved_at: "2026-03-22",
+    approved_at: new Date("2026-03-22").getTime(),
     approved_by: "UTS FEIT exchange reviewer",
     prior_approval_count: 2,
     recommendation: "strong match",
@@ -549,7 +549,7 @@ export const approvalPacks: ApprovalPack[] = [
     ],
     justification_paragraph:
       "Based on the supplied subject outlines, NTU CZ4042 Pattern Recognition and Deep Learning is a strong proposed equivalent for UTS 31253 Machine Learning / Pattern Recognition. The subjects align closely across supervised learning, pattern recognition, neural networks, feature extraction, and model evaluation. Their assessment structures are also comparable, with laboratory work, an applied project, and a final examination in both subjects. Approval should remain subject to institutional workload conversion and confirmation of offering availability, but the academic content provides a strong preliminary basis for credit transfer.",
-    created_at: "2026-05-09"
+    created_at: new Date("2026-05-09").getTime()
   },
   {
     id: "pack-match-uts-db-nus-db",
@@ -582,7 +582,7 @@ export const approvalPacks: ApprovalPack[] = [
     missing_information: ["Detailed weekly performance tuning topics"],
     justification_paragraph:
       "NUS CS2102 Database Systems is a strong proposed equivalent for UTS Database Systems because the subjects align across relational modelling, SQL, normalisation, and transaction concepts.",
-    created_at: "2026-05-09"
+    created_at: new Date("2026-05-09").getTime()
   }
 ];
 

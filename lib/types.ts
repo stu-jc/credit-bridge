@@ -52,7 +52,7 @@ export type Match = {
   explanation: string;
   reviewer_notes: string;
   evidence: string[];
-  approved_at: string | null;
+  approved_at: number | null;
   approved_by: string | null;
   prior_approval_count: number;
   recommendation: RecommendationCategory;
@@ -89,5 +89,5 @@ export type ApprovalPack = {
   risk_flags: string[];
   missing_information: string[];
   justification_paragraph: string;
-  created_at: string;
+  created_at: number;
 };

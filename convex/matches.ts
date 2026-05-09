@@ -104,6 +104,16 @@ export const updateReviewStatus = mutation({
       updated_at: now
     });
 
+    if (args.status !== "suggested") {
+      await ctx.db.insert("institutionReviews", {
+        match_id: args.id,
+        reviewer_name: args.approved_by ?? existing?.approved_by ?? "Academic reviewer",
+        decision: args.status,
+        notes: args.reviewer_notes,
+        created_at: now
+      });
+    }
+
     return args.id;
   }
 });

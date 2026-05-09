@@ -82,8 +82,11 @@ function parseReasoning(
 }
 
 export const find = action({
-  args: { homeSubjectId: v.id("subjects") },
-  handler: async (ctx, { homeSubjectId }): Promise<FindResult> => {
+  args: {
+    homeSubjectId: v.id("subjects"),
+    hostUniversity: v.optional(v.string())
+  },
+  handler: async (ctx, { homeSubjectId, hostUniversity }): Promise<FindResult> => {
     let home = await ctx.runQuery(api.subjects.get, { id: homeSubjectId });
     if (!home) {
       throw new Error("Home subject not found.");
@@ -111,6 +114,7 @@ export const find = action({
       const candidate = await ctx.runQuery(api.subjects.get, { id: hit._id });
       if (!candidate) continue;
       if (candidate.university === home.university) continue;
+      if (hostUniversity && candidate.university !== hostUniversity) continue;
       candidates.push({ subject: candidate, vectorScore: hit._score });
     }
 

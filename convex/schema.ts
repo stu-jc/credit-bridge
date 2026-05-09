@@ -117,6 +117,6 @@ export default defineSchema({
     risk_flags: v.array(v.string()),
     missing_information: v.array(v.string()),
     justification_paragraph: v.string(),
-    created_at: v.string()
+    created_at: v.number()
   }).index("by_match", ["match_id"])
 });

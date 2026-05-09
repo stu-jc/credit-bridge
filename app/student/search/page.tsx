@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, ClipboardCheck, Loader2, RefreshCw } from "lucide-react";
 import { useAction, useQuery } from "convex/react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { SubjectCard } from "@/components/subject-card";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
@@ -12,6 +12,7 @@ import type { Id } from "@/convex/_generated/dataModel";
 export default function StudentSearchPage() {
   const searchParams = useSearchParams();
   const homeSubjectParam = searchParams.get("homeSubject");
+  const hostUniversityParam = searchParams.get("hostUniversity");
 
   const subjects = useQuery(api.subjects.list, {});
   const utsSubjects = useQuery(api.subjects.list, { university: "UTS" });
@@ -31,30 +32,41 @@ export default function StudentSearchPage() {
   const [matching, setMatching] = useState(false);
   const [matchError, setMatchError] = useState<string | null>(null);
   const [autoTriggeredFor, setAutoTriggeredFor] = useState<Id<"subjects"> | null>(null);
+  const targetHostUniversity = hostUniversityParam ?? "NTU Singapore";
+
+  const subjectIndex = useMemo(() => new Map((subjects ?? []).map((subject) => [subject._id, subject])), [subjects]);
+  const filteredMatches = useMemo(
+    () =>
+      (matches ?? []).filter((match) => {
+        const host = subjectIndex.get(match.host_subject_id);
+        return host?.university === targetHostUniversity;
+      }),
+    [matches, subjectIndex, targetHostUniversity]
+  );
 
   useEffect(() => {
     if (!resolvedHomeId) return;
     if (matches === undefined) return;
-    if (matches.length > 0) return;
+    if (filteredMatches.length > 0) return;
     if (autoTriggeredFor === resolvedHomeId) return;
     if (matching) return;
 
     setAutoTriggeredFor(resolvedHomeId);
     setMatching(true);
     setMatchError(null);
-    findMatches({ homeSubjectId: resolvedHomeId })
+    findMatches({ homeSubjectId: resolvedHomeId, hostUniversity: targetHostUniversity })
       .catch((err: unknown) => {
         setMatchError(err instanceof Error ? err.message : "Matching failed.");
       })
       .finally(() => setMatching(false));
-  }, [resolvedHomeId, matches, autoTriggeredFor, matching, findMatches]);
+  }, [resolvedHomeId, filteredMatches, autoTriggeredFor, matching, findMatches, targetHostUniversity]);
 
   const handleRematch = async () => {
     if (!resolvedHomeId || matching) return;
     setMatching(true);
     setMatchError(null);
     try {
-      await findMatches({ homeSubjectId: resolvedHomeId });
+      await findMatches({ homeSubjectId: resolvedHomeId, hostUniversity: targetHostUniversity });
     } catch (err) {
       setMatchError(err instanceof Error ? err.message : "Matching failed.");
     } finally {
@@ -83,8 +95,7 @@ export default function StudentSearchPage() {
     );
   }
 
-  const subjectIndex = new Map(subjects.map((s) => [s._id, s]));
-  const ranked = [...matches].sort((a, b) => b.score - a.score);
+  const ranked = [...filteredMatches].sort((a, b) => b.score - a.score);
   const topMatchId = ranked[0]?._id;
   const heroPack = packs.find((p) => p.match_id === topMatchId) ?? packs[0];
 
@@ -121,8 +132,8 @@ export default function StudentSearchPage() {
           <p className="eyebrow">Ranked recommendations</p>
           <h1>{home.title} equivalency search</h1>
           <p className="lead">
-            Candidate retrieval returned host subjects from NTU Singapore and NUS. The ranking combines semantic
-            similarity, structured scoring, and GPT-5.5-style academic reasoning.
+            Candidate retrieval returned host subjects from {targetHostUniversity}. The ranking combines semantic
+            similarity, structured scoring, and AI-assisted academic reasoning.
           </p>
         </section>
 

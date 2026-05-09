@@ -44,7 +44,7 @@ export const extract = action({
       return { status: "valid", subjectId };
     } catch (err) {
       const message = err instanceof Error ? err.message : "Extraction failed.";
-      await ctx.runMutation(api.uploads.markInvalid, {
+      await ctx.runMutation(api.uploads.markFailed, {
         id: uploadId,
         reason: `Extraction error: ${message}`
       });

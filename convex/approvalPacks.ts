@@ -18,12 +18,15 @@ const packFields = {
   risk_flags: v.array(v.string()),
   missing_information: v.array(v.string()),
   justification_paragraph: v.string(),
-  created_at: v.string()
+  created_at: v.number()
 };
 
 export const list = query({
   args: {},
-  handler: async (ctx) => ctx.db.query("approvalPacks").collect()
+  handler: async (ctx) => {
+    const packs = await ctx.db.query("approvalPacks").collect();
+    return packs.sort((a, b) => b._creationTime - a._creationTime);
+  }
 });
 
 export const get = query({
@@ -37,11 +40,14 @@ export const getByMatch = query({
   args: {
     match_id: v.id("matches")
   },
-  handler: async (ctx, args) =>
-    ctx.db
+  handler: async (ctx, args) => {
+    const packs = await ctx.db
       .query("approvalPacks")
       .withIndex("by_match", (q) => q.eq("match_id", args.match_id))
-      .first()
+      .collect();
+    if (packs.length === 0) return null;
+    return packs.sort((a, b) => b._creationTime - a._creationTime)[0];
+  }
 });
 
 export const save = mutation({

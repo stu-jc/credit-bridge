@@ -27,6 +27,7 @@ export default function ApprovalPackPage({ params }: ApprovalPackPageProps) {
   const router = useRouter();
   const [regenerating, setRegenerating] = useState(false);
   const [regenError, setRegenError] = useState<string | null>(null);
+  const formatDate = (timestamp: number) => new Date(timestamp).toISOString().slice(0, 10);
 
   const handlePrint = () => {
     if (typeof window !== "undefined") window.print();
@@ -73,7 +74,7 @@ export default function ApprovalPackPage({ params }: ApprovalPackPageProps) {
 <h2>Risk flags</h2>${list(pack.risk_flags)}
 <h2>Missing information</h2>${list(pack.missing_information)}
 <h2>Justification</h2><p>${escape(pack.justification_paragraph)}</p>
-<p class="meta">Generated ${escape(pack.created_at)}</p>
+<p class="meta">Generated ${escape(formatDate(pack.created_at))}</p>
 </body>
 </html>`;
     const blob = new Blob([html], { type: "text/html" });
@@ -287,7 +288,7 @@ export default function ApprovalPackPage({ params }: ApprovalPackPageProps) {
             <span className="pill pill-green">
               <ShieldCheck aria-hidden="true" size={14} /> Source-grounded
             </span>
-            <span className="soft-tag">Created {pack.created_at}</span>
+            <span className="soft-tag">Created {formatDate(pack.created_at)}</span>
           </div>
         </section>
       </div>

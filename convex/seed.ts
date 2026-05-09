@@ -56,7 +56,7 @@ type PackSeed = {
   risk_flags: string[];
   missing_information: string[];
   justification_paragraph: string;
-  created_at: string;
+  created_at: number;
 };
 
 const subjectSeeds: SubjectSeed[] = [
@@ -164,6 +164,239 @@ const subjectSeeds: SubjectSeed[] = [
       { name: "Final report", weight: 40, type: "report" }
     ],
     source_file: "uts-financial-technology-outline.pdf"
+  },
+  {
+    demoId: "unsw-ml",
+    university: "UNSW",
+    code: "COMP9417",
+    title: "Machine Learning and Data Mining",
+    faculty: "School of Computer Science and Engineering",
+    level: "Undergraduate level 3 / Postgraduate",
+    credit_points: 6,
+    description:
+      "Foundations of supervised and unsupervised learning, model selection, regularisation, ensemble methods, and applied data mining workflows.",
+    learning_outcomes: [
+      "Formulate machine learning problems from data",
+      "Apply supervised and unsupervised algorithms to real datasets",
+      "Use cross-validation and regularisation for model selection",
+      "Critically evaluate model performance and limitations"
+    ],
+    topics: [
+      "linear models",
+      "decision trees",
+      "ensemble methods",
+      "neural networks",
+      "clustering",
+      "regularisation",
+      "model evaluation"
+    ],
+    prerequisites: ["Data structures", "Calculus", "Linear algebra"],
+    assessments: [
+      { name: "Assignments", weight: 40, type: "assignment" },
+      { name: "Group project", weight: 25, type: "project" },
+      { name: "Final exam", weight: 35, type: "exam" }
+    ],
+    source_file: "unsw-machine-learning-outline.pdf"
+  },
+  {
+    demoId: "unsw-db",
+    university: "UNSW",
+    code: "COMP3311",
+    title: "Database Systems",
+    faculty: "School of Computer Science and Engineering",
+    level: "Undergraduate level 3",
+    credit_points: 6,
+    description:
+      "Relational data modelling, SQL, transactions, concurrency, indexing, query optimisation, and database application development.",
+    learning_outcomes: [
+      "Design and normalise relational schemas",
+      "Write complex SQL queries with joins and aggregation",
+      "Explain transaction isolation and concurrency control",
+      "Reason about indexing and query optimisation"
+    ],
+    topics: ["ER modelling", "SQL", "normalisation", "transactions", "indexing", "query optimisation"],
+    prerequisites: ["Data structures", "Programming fundamentals"],
+    assessments: [
+      { name: "SQL labs", weight: 25, type: "lab" },
+      { name: "Database project", weight: 35, type: "project" },
+      { name: "Final exam", weight: 40, type: "exam" }
+    ],
+    source_file: "unsw-database-systems-outline.pdf"
+  },
+  {
+    demoId: "unsw-net",
+    university: "UNSW",
+    code: "COMP3331",
+    title: "Computer Networks and Applications",
+    faculty: "School of Computer Science and Engineering",
+    level: "Undergraduate level 3",
+    credit_points: 6,
+    description:
+      "Layered network architecture, TCP/IP, application-layer protocols, routing, congestion control, and secure network programming.",
+    learning_outcomes: [
+      "Explain network layering and key protocols",
+      "Build socket-based network applications",
+      "Analyse routing and congestion control mechanisms",
+      "Reason about network security and reliability"
+    ],
+    topics: ["TCP/IP", "HTTP/DNS", "routing", "congestion control", "sockets", "network security"],
+    prerequisites: ["Operating systems", "Programming fundamentals"],
+    assessments: [
+      { name: "Programming assignments", weight: 40, type: "assignment" },
+      { name: "Mid-semester test", weight: 20, type: "test" },
+      { name: "Final exam", weight: 40, type: "exam" }
+    ],
+    source_file: "unsw-computer-networks-outline.pdf"
+  },
+  {
+    demoId: "usyd-ai",
+    university: "USYD",
+    code: "COMP3308",
+    title: "Introduction to Artificial Intelligence",
+    faculty: "Faculty of Engineering",
+    level: "Undergraduate level 3",
+    credit_points: 6,
+    description:
+      "Search, knowledge representation, reasoning, machine learning fundamentals, and ethical AI considerations with practical Python implementation.",
+    learning_outcomes: [
+      "Apply search and reasoning algorithms",
+      "Train and evaluate basic supervised learners",
+      "Discuss representation and knowledge engineering trade-offs",
+      "Evaluate AI systems for ethical and societal risk"
+    ],
+    topics: ["search", "knowledge representation", "supervised learning", "evaluation", "AI ethics"],
+    prerequisites: ["Programming fundamentals", "Discrete mathematics"],
+    assessments: [
+      { name: "Assignments", weight: 30, type: "assignment" },
+      { name: "Project", weight: 30, type: "project" },
+      { name: "Final exam", weight: 40, type: "exam" }
+    ],
+    source_file: "usyd-intro-ai-outline.pdf"
+  },
+  {
+    demoId: "usyd-db",
+    university: "USYD",
+    code: "INFO2120",
+    title: "Database Systems 1",
+    faculty: "Faculty of Engineering",
+    level: "Undergraduate level 2",
+    credit_points: 6,
+    description:
+      "Conceptual data modelling, relational design, SQL programming, transactions, and database application development for information systems.",
+    learning_outcomes: [
+      "Build conceptual and relational data models",
+      "Implement SQL queries and updates",
+      "Apply normalisation principles",
+      "Use transactions in application code"
+    ],
+    topics: ["ER modelling", "SQL", "normalisation", "transactions", "application development"],
+    prerequisites: ["Introductory programming"],
+    assessments: [
+      { name: "SQL assignments", weight: 30, type: "assignment" },
+      { name: "Group project", weight: 30, type: "project" },
+      { name: "Final exam", weight: 40, type: "exam" }
+    ],
+    source_file: "usyd-database-systems-outline.pdf"
+  },
+  {
+    demoId: "usyd-se",
+    university: "USYD",
+    code: "SOFT2412",
+    title: "Software Engineering Methods",
+    faculty: "Faculty of Engineering",
+    level: "Undergraduate level 2",
+    credit_points: 6,
+    description:
+      "Agile methods, version control, testing, continuous integration, build automation, and team-based software delivery.",
+    learning_outcomes: [
+      "Practice agile software delivery",
+      "Apply automated testing and continuous integration",
+      "Use version control collaboratively",
+      "Document and maintain software in teams"
+    ],
+    topics: ["agile", "git", "testing", "continuous integration", "build automation", "team practices"],
+    prerequisites: ["Object-oriented programming"],
+    assessments: [
+      { name: "Team project", weight: 50, type: "project" },
+      { name: "Practical assignments", weight: 25, type: "assignment" },
+      { name: "Final exam", weight: 25, type: "exam" }
+    ],
+    source_file: "usyd-software-engineering-methods.pdf"
+  },
+  {
+    demoId: "smu-sml",
+    university: "SMU",
+    code: "IS434",
+    title: "Social Analytics and Machine Learning",
+    faculty: "School of Computing and Information Systems",
+    level: "Year 4 undergraduate",
+    credit_points: 4,
+    description:
+      "Applied machine learning over social and behavioural data, including text mining, network analytics, model evaluation, and responsible deployment.",
+    learning_outcomes: [
+      "Apply supervised learning to social datasets",
+      "Use text mining and network analytics methods",
+      "Evaluate models for bias and generalisation",
+      "Communicate analytics results to business stakeholders"
+    ],
+    topics: ["text mining", "network analytics", "supervised learning", "model evaluation", "responsible AI"],
+    prerequisites: ["Statistics", "Introductory programming"],
+    assessments: [
+      { name: "Class participation", weight: 15, type: "participation" },
+      { name: "Group analytics project", weight: 45, type: "project" },
+      { name: "Final exam", weight: 40, type: "exam" }
+    ],
+    source_file: "smu-social-analytics-ml-outline.pdf"
+  },
+  {
+    demoId: "smu-esd",
+    university: "SMU",
+    code: "IS213",
+    title: "Enterprise Solution Development",
+    faculty: "School of Computing and Information Systems",
+    level: "Year 2 undergraduate",
+    credit_points: 4,
+    description:
+      "Designing and building multi-tier enterprise systems, integrating relational databases, services, and front-end applications using modern frameworks.",
+    learning_outcomes: [
+      "Design multi-tier enterprise applications",
+      "Integrate relational data with service layers",
+      "Build user-facing application components",
+      "Apply software engineering practice to team projects"
+    ],
+    topics: ["enterprise architecture", "relational data", "web services", "front-end frameworks", "agile delivery"],
+    prerequisites: ["Object-oriented programming", "Introductory database concepts"],
+    assessments: [
+      { name: "Class participation", weight: 15, type: "participation" },
+      { name: "Project milestones", weight: 55, type: "project" },
+      { name: "Final exam", weight: 30, type: "exam" }
+    ],
+    source_file: "smu-enterprise-solution-development.pdf"
+  },
+  {
+    demoId: "smu-geo",
+    university: "SMU",
+    code: "IS415",
+    title: "Geospatial Analytics for Business",
+    faculty: "School of Computing and Information Systems",
+    level: "Year 4 undergraduate",
+    credit_points: 4,
+    description:
+      "Spatial data structures, geocomputation, geovisualisation, point-pattern and spatial regression analysis with applications in business decision making.",
+    learning_outcomes: [
+      "Manage and analyse spatial datasets",
+      "Apply geocomputation and spatial statistics",
+      "Build geovisualisations for decision support",
+      "Communicate spatial insight in business terms"
+    ],
+    topics: ["spatial data", "geocomputation", "geovisualisation", "spatial regression", "case analytics"],
+    prerequisites: ["Statistics", "Introductory analytics"],
+    assessments: [
+      { name: "Take-home assignments", weight: 35, type: "assignment" },
+      { name: "Group geospatial project", weight: 45, type: "project" },
+      { name: "Final exam", weight: 20, type: "exam" }
+    ],
+    source_file: "smu-geospatial-analytics-outline.pdf"
   },
   {
     demoId: "ntu-prdl",
@@ -568,7 +801,7 @@ const packSeeds: PackSeed[] = [
     ],
     justification_paragraph:
       "Based on the supplied subject outlines, NTU CZ4042 Pattern Recognition and Deep Learning is a strong proposed equivalent for UTS 31253 Machine Learning / Pattern Recognition. The subjects align closely across supervised learning, pattern recognition, neural networks, feature extraction, and model evaluation. Their assessment structures are also comparable, with laboratory work, an applied project, and a final examination in both subjects. Approval should remain subject to institutional workload conversion and confirmation of offering availability, but the academic content provides a strong preliminary basis for credit transfer.",
-    created_at: "2026-05-09"
+    created_at: new Date("2026-05-09").getTime()
   },
   {
     matchDemoId: "match-uts-db-nus-db",
@@ -599,7 +832,7 @@ const packSeeds: PackSeed[] = [
     missing_information: ["Detailed weekly performance tuning topics"],
     justification_paragraph:
       "NUS CS2102 Database Systems is a strong proposed equivalent for UTS Database Systems because the subjects align across relational modelling, SQL, normalisation, and transaction concepts.",
-    created_at: "2026-05-09"
+    created_at: new Date("2026-05-09").getTime()
   }
 ];
 
@@ -630,15 +863,20 @@ function buildEmbeddingText(s: SubjectSeed) {
 export const seed = mutation({
   args: {},
   handler: async (ctx) => {
-    const existing = await ctx.db.query("subjects").take(1);
-    if (existing.length > 0) {
-      return { skipped: true, reason: "subjects table already populated" };
-    }
-
     const now = Date.now();
+    const existingSubjects = await ctx.db.query("subjects").collect();
+    const existingByKey = new Map(existingSubjects.map((s) => [`${s.university}::${s.code}`, s._id]));
 
     const subjectIdMap = new Map<string, Id<"subjects">>();
+    let subjectsInserted = 0;
     for (const s of subjectSeeds) {
+      const key = `${s.university}::${s.code}`;
+      const existingId = existingByKey.get(key);
+      if (existingId) {
+        subjectIdMap.set(s.demoId, existingId);
+        continue;
+      }
+
       const id = await ctx.db.insert("subjects", {
         university: s.university,
         code: s.code,
@@ -660,15 +898,29 @@ export const seed = mutation({
         updated_at: now
       });
       subjectIdMap.set(s.demoId, id);
+      subjectsInserted += 1;
     }
 
+    const existingMatches = await ctx.db.query("matches").collect();
+    const existingMatchKeys = new Set(
+      existingMatches.map((m) => `${m.home_subject_id}::${m.host_subject_id}`)
+    );
+
     const matchIdMap = new Map<string, Id<"matches">>();
+    let matchesInserted = 0;
     for (const m of matchSeeds) {
       const homeId = subjectIdMap.get(m.home);
       const hostId = subjectIdMap.get(m.host);
       if (!homeId || !hostId) {
         throw new Error(`Missing subject for match ${m.demoId}`);
       }
+      const key = `${homeId}::${hostId}`;
+      const existing = existingMatches.find((row) => `${row.home_subject_id}::${row.host_subject_id}` === key);
+      if (existing) {
+        matchIdMap.set(m.demoId, existing._id);
+        continue;
+      }
+      if (existingMatchKeys.has(key)) continue;
 
       const id = await ctx.db.insert("matches", {
         home_subject_id: homeId,
@@ -694,13 +946,20 @@ export const seed = mutation({
         updated_at: now
       });
       matchIdMap.set(m.demoId, id);
+      matchesInserted += 1;
     }
 
+    let packsInserted = 0;
     for (const p of packSeeds) {
       const matchId = matchIdMap.get(p.matchDemoId);
       if (!matchId) {
         throw new Error(`Missing match for pack ${p.matchDemoId}`);
       }
+      const existingPack = await ctx.db
+        .query("approvalPacks")
+        .withIndex("by_match", (q) => q.eq("match_id", matchId))
+        .first();
+      if (existingPack) continue;
 
       await ctx.db.insert("approvalPacks", {
         match_id: matchId,
@@ -714,22 +973,34 @@ export const seed = mutation({
         justification_paragraph: p.justification_paragraph,
         created_at: p.created_at
       });
+      packsInserted += 1;
     }
 
+    const existingProfiles = await ctx.db.query("studentProfiles").collect();
+    let profilesInserted = 0;
     for (const profile of studentProfileSeeds) {
+      const exists = existingProfiles.some(
+        (row) =>
+          row.home_university === profile.home_university &&
+          row.host_university === profile.host_university &&
+          row.degree === profile.degree
+      );
+      if (exists) continue;
+
       await ctx.db.insert("studentProfiles", {
         ...profile,
         created_at: now,
         updated_at: now
       });
+      profilesInserted += 1;
     }
 
     return {
       skipped: false,
-      subjects: subjectIdMap.size,
-      matches: matchIdMap.size,
-      approvalPacks: packSeeds.length,
-      studentProfiles: studentProfileSeeds.length
+      subjects: subjectsInserted,
+      matches: matchesInserted,
+      approvalPacks: packsInserted,
+      studentProfiles: profilesInserted
     };
   }
 });

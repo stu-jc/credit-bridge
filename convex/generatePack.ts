@@ -38,7 +38,7 @@ export const generate = action({
       risk_flags: parsed.risk_flags,
       missing_information: parsed.missing_information,
       justification_paragraph: parsed.justification_paragraph,
-      created_at: new Date().toISOString().slice(0, 10)
+      created_at: Date.now()
     });
 
     return { packId };

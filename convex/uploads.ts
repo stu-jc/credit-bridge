@@ -57,6 +57,22 @@ export const markInvalid = mutation({
   }
 });
 
+export const markFailed = mutation({
+  args: {
+    id: v.id("uploadedFiles"),
+    reason: v.string()
+  },
+  handler: async (ctx, args) => {
+    await ctx.db.patch(args.id, {
+      status: "failed",
+      reason: args.reason,
+      updated_at: Date.now()
+    });
+
+    return args.id;
+  }
+});
+
 export const listByStatus = query({
   args: {
     status: v.optional(v.union(v.literal("uploaded"), v.literal("parsed"), v.literal("invalid"), v.literal("failed")))
