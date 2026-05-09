@@ -1,6 +1,15 @@
-import type { Match, Subject } from "@/lib/types";
+import type { Match } from "../types";
 
 const TOKEN_MIN_LENGTH = 3;
+
+export type ScoreableSubject = {
+  learning_outcomes: string[];
+  topics: string[];
+  prerequisites: string[];
+  assessments: { type: string | null }[];
+  level: string | null;
+  credit_points: number | null;
+};
 
 export function tokenize(text: string) {
   return text
@@ -74,9 +83,9 @@ function overlapScore(left: string[], right: string[]) {
   return (overlap / Math.max(leftTokens.size, rightTokens.size)) * 100;
 }
 
-function assessmentScore(home: Subject, host: Subject) {
-  const homeTypes = new Set(home.assessments.map((assessment) => assessment.type).filter(Boolean));
-  const hostTypes = new Set(host.assessments.map((assessment) => assessment.type).filter(Boolean));
+function assessmentScore(home: ScoreableSubject, host: ScoreableSubject) {
+  const homeTypes = new Set(home.assessments.map((a) => a.type).filter(Boolean));
+  const hostTypes = new Set(host.assessments.map((a) => a.type).filter(Boolean));
 
   if (homeTypes.size === 0 || hostTypes.size === 0) {
     return 50;
@@ -92,13 +101,13 @@ function assessmentScore(home: Subject, host: Subject) {
   return Math.min(100, 45 + (shared / homeTypes.size) * 55);
 }
 
-function levelPrerequisiteScore(home: Subject, host: Subject) {
+function levelPrerequisiteScore(home: ScoreableSubject, host: ScoreableSubject) {
   const levelFit = home.level && host.level && /3|4|senior|year/i.test(`${home.level} ${host.level}`) ? 80 : 62;
   const prerequisiteFit = overlapScore(home.prerequisites, host.prerequisites);
   return Math.min(100, levelFit * 0.65 + Math.max(prerequisiteFit, 55) * 0.35);
 }
 
-function creditScore(home: Subject, host: Subject) {
+function creditScore(home: ScoreableSubject, host: ScoreableSubject) {
   if (!home.credit_points || !host.credit_points) {
     return 55;
   }
@@ -107,7 +116,7 @@ function creditScore(home: Subject, host: Subject) {
   return Math.max(60, ratio * 100);
 }
 
-export function structuredScore(home: Subject, host: Subject) {
+export function structuredScore(home: ScoreableSubject, host: ScoreableSubject) {
   const learningOutcomeSimilarity = Math.max(
     overlapScore(home.learning_outcomes, host.learning_outcomes),
     cosineSimilarity(termVector(home.learning_outcomes.join(" ")), termVector(host.learning_outcomes.join(" "))) * 100
@@ -137,7 +146,7 @@ export function structuredScore(home: Subject, host: Subject) {
   };
 }
 
-export function rankSubjects(home: Subject, candidates: Subject[]) {
+export function rankSubjects<T extends ScoreableSubject & { id?: string }>(home: T, candidates: T[]) {
   return candidates
     .filter((candidate) => candidate.id !== home.id)
     .map((candidate) => ({

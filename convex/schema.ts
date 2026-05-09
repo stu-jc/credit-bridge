@@ -30,7 +30,12 @@ export default defineSchema({
     updated_at: v.number()
   })
     .index("by_university", ["university"])
-    .index("by_code", ["code"]),
+    .index("by_code", ["code"])
+    .vectorIndex("by_embedding", {
+      vectorField: "embedding",
+      dimensions: 1536,
+      filterFields: ["university"]
+    }),
 
   matches: defineTable({
     home_subject_id: v.id("subjects"),
