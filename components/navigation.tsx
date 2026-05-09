@@ -11,6 +11,8 @@ export function Navigation() {
   const packs = useQuery(api.approvalPacks.list, {});
   const heroPack = packs?.[0];
 
+  if (pathname === "/") return null;
+
   const navItems = [
     { href: "/student", label: "Student", icon: GraduationCap, match: "/student" },
     { href: "/institution", label: "Institution", icon: Landmark, match: "/institution" },
