@@ -29,6 +29,13 @@ export const extract = action({
       }
 
       const subjectId: Id<"subjects"> = await ctx.runMutation(api.subjects.create, parsed.subject);
+
+      try {
+        await ctx.runAction(api.generateEmbedding.generateForSubject, { subjectId });
+      } catch {
+        // Embedding failure shouldn't fail extraction; subject is still saved and can be re-embedded later.
+      }
+
       await ctx.runMutation(api.uploads.markParsed, {
         id: uploadId,
         subject_id: subjectId

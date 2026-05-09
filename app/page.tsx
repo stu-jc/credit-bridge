@@ -35,6 +35,17 @@ export default function HomePage() {
   const approved = matches.filter((match) => match.status === "approved").length;
   const heroPack = packs[0];
 
+  const subjectIndex = new Map(subjects.map((s) => [s._id, s]));
+  const heroMatch = [...matches].sort((a, b) => b.score - a.score)[0];
+  const heroHome = heroMatch ? subjectIndex.get(heroMatch.home_subject_id) : undefined;
+  const heroHost = heroMatch ? subjectIndex.get(heroMatch.host_subject_id) : undefined;
+  const heroScore = heroMatch ? Math.round(heroMatch.score) : 91;
+  const heroHomeLabel =
+    heroHome && heroHost ? `${heroHome.university} ${heroHome.title}` : "UTS Machine Learning";
+  const heroHostLabel = heroHost?.university ?? "NTU";
+
+  const universityCount = new Set(subjects.map((s) => s.university)).size;
+
   return (
     <main className="page">
       <div className="page-narrow stack-lg">
@@ -62,7 +73,7 @@ export default function HomePage() {
             <div className="board-top">
               <div>
                 <p className="eyebrow">Uploaded outline</p>
-                <strong>UTS Machine Learning</strong>
+                <strong>{heroHomeLabel}</strong>
               </div>
               <FileSearch aria-hidden="true" />
             </div>
@@ -73,7 +84,7 @@ export default function HomePage() {
                 <div className="doc-line short" />
               </div>
               <div className="board-score">
-                <MatchScore score={91} label="NTU match" />
+                <MatchScore score={heroScore} label={`${heroHostLabel} match`} />
                 <div>
                   <p className="eyebrow">Reasoning layer</p>
                   <strong>Learning outcomes, topics, workload, prerequisites, and assessment are aligned.</strong>
@@ -99,7 +110,12 @@ export default function HomePage() {
         </section>
 
         <section className="metrics" aria-label="Demo dataset">
-          <MetricCard icon={Database} label="Demo dataset" value={`${subjects.length} subjects`} detail="3 universities" />
+          <MetricCard
+            icon={Database}
+            label="Demo dataset"
+            value={`${subjects.length} subjects`}
+            detail={`${universityCount} ${universityCount === 1 ? "university" : "universities"}`}
+          />
           <MetricCard icon={Sparkles} label="AI outputs" value="Structured" detail="extraction, matching, approval" />
           <MetricCard icon={ShieldCheck} label="Governance" value={`${approved} approved`} detail="reviewable prior decisions" />
         </section>

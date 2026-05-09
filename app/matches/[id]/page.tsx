@@ -2,8 +2,9 @@
 
 import { use, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, BadgeCheck, ClipboardCheck, Landmark, MessageSquareText, ShieldAlert } from "lucide-react";
-import { useMutation, useQuery } from "convex/react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, BadgeCheck, ClipboardCheck, Landmark, Loader2, MessageSquareText, ShieldAlert } from "lucide-react";
+import { useAction, useMutation, useQuery } from "convex/react";
 import { MatchScore } from "@/components/match-score";
 import { StatusPill } from "@/components/status-pill";
 import { api } from "@/convex/_generated/api";
@@ -25,7 +26,11 @@ export default function MatchDetailPage({ params }: MatchPageProps) {
   const pack = useQuery(api.approvalPacks.getByMatch, { match_id: matchId });
 
   const updateReviewStatus = useMutation(api.matches.updateReviewStatus);
+  const generatePack = useAction(api.generatePack.generate);
+  const router = useRouter();
   const [pendingStatus, setPendingStatus] = useState<string | null>(null);
+  const [generatingPack, setGeneratingPack] = useState(false);
+  const [packError, setPackError] = useState<string | null>(null);
 
   if (
     match === undefined ||
@@ -51,6 +56,19 @@ export default function MatchDetailPage({ params }: MatchPageProps) {
       </main>
     );
   }
+
+  const handleGeneratePack = async () => {
+    if (generatingPack) return;
+    setGeneratingPack(true);
+    setPackError(null);
+    try {
+      const { packId } = await generatePack({ matchId });
+      router.push(`/approval-pack/${packId}`);
+    } catch (err) {
+      setPackError(err instanceof Error ? err.message : "Pack generation failed.");
+      setGeneratingPack(false);
+    }
+  };
 
   const handleReview = async (status: "approved" | "rejected" | "needs_review") => {
     setPendingStatus(status);
@@ -87,13 +105,32 @@ export default function MatchDetailPage({ params }: MatchPageProps) {
             <ArrowLeft aria-hidden="true" size={16} />
             Back to results
           </Link>
-          {pack && (
+          {pack ? (
             <Link className="button button-primary" href={`/approval-pack/${pack._id}`}>
               <ClipboardCheck aria-hidden="true" size={16} />
-              Generate approval pack
+              View approval pack
             </Link>
+          ) : (
+            <button
+              className="button button-primary"
+              type="button"
+              onClick={handleGeneratePack}
+              disabled={generatingPack}
+            >
+              {generatingPack ? (
+                <Loader2 aria-hidden="true" size={16} className="spin" />
+              ) : (
+                <ClipboardCheck aria-hidden="true" size={16} />
+              )}
+              {generatingPack ? "Generating approval pack…" : "Generate approval pack"}
+            </button>
           )}
         </div>
+        {packError && (
+          <p className="muted" role="alert">
+            Pack generation error: {packError}
+          </p>
+        )}
 
         <section className="detail-grid">
           <aside className="panel stack">

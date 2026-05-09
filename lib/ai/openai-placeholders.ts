@@ -10,9 +10,16 @@ import {
 const EXTRACTION_MODEL = "gpt-4o";
 const REASONING_MODEL = "gpt-4o";
 
+export const MISSING_OPENAI_KEY_MESSAGE =
+  "AI features require an OPENAI_API_KEY environment variable on the Convex deployment.";
+
+export function hasOpenAIKey(apiKey = process.env.OPENAI_API_KEY) {
+  return Boolean(apiKey && apiKey.trim().length > 0);
+}
+
 export function createOpenAIClient(apiKey = process.env.OPENAI_API_KEY) {
-  if (!apiKey) {
-    throw new Error("OPENAI_API_KEY is required for live AI calls.");
+  if (!hasOpenAIKey(apiKey)) {
+    throw new Error(MISSING_OPENAI_KEY_MESSAGE);
   }
 
   return new OpenAI({ apiKey });

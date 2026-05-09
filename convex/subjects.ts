@@ -63,6 +63,28 @@ export const create = mutation({
   }
 });
 
+export const setEmbedding = mutation({
+  args: {
+    id: v.id("subjects"),
+    embedding: v.array(v.float64())
+  },
+  handler: async (ctx, args) => {
+    await ctx.db.patch(args.id, {
+      embedding: args.embedding,
+      updated_at: Date.now()
+    });
+    return args.id;
+  }
+});
+
+export const listMissingEmbedding = query({
+  args: {},
+  handler: async (ctx) => {
+    const all = await ctx.db.query("subjects").collect();
+    return all.filter((s) => !s.embedding || s.embedding.length === 0);
+  }
+});
+
 export const update = mutation({
   args: {
     id: v.id("subjects"),

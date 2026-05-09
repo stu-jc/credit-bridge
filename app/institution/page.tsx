@@ -62,6 +62,11 @@ export default function InstitutionDashboardPage() {
             <section className="panel">
               <p className="eyebrow">Suggested equivalencies</p>
               <h2>Reviewer queue</h2>
+              {matches.length === 0 && (
+                <p className="muted">
+                  No matches yet. Open a subject in the student workspace to generate ranked equivalencies.
+                </p>
+              )}
               <div className="subject-list">
                 {matches.slice(0, 5).map((match) => {
                   const home = subjectIndex.get(match.home_subject_id);
@@ -100,6 +105,11 @@ export default function InstitutionDashboardPage() {
         <section className="panel">
           <p className="eyebrow">Parsed subject database</p>
           <h2>Extracted fields stay visible for academic review.</h2>
+          {subjects.length === 0 && (
+            <p className="muted">
+              No subjects ingested yet. Upload an outline to populate the database.
+            </p>
+          )}
           <div className="subject-list">
             {subjects.slice(0, 6).map((subject) => (
               <div className="subject-row" key={subject._id}>

@@ -1,21 +1,24 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ClipboardCheck, GraduationCap, Landmark } from "lucide-react";
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 
 export function Navigation() {
+  const pathname = usePathname();
   const packs = useQuery(api.approvalPacks.list, {});
   const heroPack = packs?.[0];
 
   const navItems = [
-    { href: "/student", label: "Student", icon: GraduationCap },
-    { href: "/institution", label: "Institution", icon: Landmark },
+    { href: "/student", label: "Student", icon: GraduationCap, match: "/student" },
+    { href: "/institution", label: "Institution", icon: Landmark, match: "/institution" },
     {
       href: heroPack ? `/approval-pack/${heroPack._id}` : "/student",
       label: "Approval Pack",
-      icon: ClipboardCheck
+      icon: ClipboardCheck,
+      match: "/approval-pack"
     }
   ];
 
@@ -28,8 +31,14 @@ export function Navigation() {
       <nav className="top-nav" aria-label="Primary navigation">
         {navItems.map((item) => {
           const Icon = item.icon;
+          const isActive = pathname === item.match || pathname.startsWith(`${item.match}/`);
           return (
-            <Link href={item.href} key={item.label}>
+            <Link
+              href={item.href}
+              key={item.label}
+              className={isActive ? "is-active" : undefined}
+              aria-current={isActive ? "page" : undefined}
+            >
               <Icon aria-hidden="true" size={16} />
               <span>{item.label}</span>
             </Link>

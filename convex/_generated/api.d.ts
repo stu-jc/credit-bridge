@@ -10,6 +10,9 @@
 
 import type * as approvalPacks from "../approvalPacks.js";
 import type * as extractSubject from "../extractSubject.js";
+import type * as findMatches from "../findMatches.js";
+import type * as generateEmbedding from "../generateEmbedding.js";
+import type * as generatePack from "../generatePack.js";
 import type * as institutionReviews from "../institutionReviews.js";
 import type * as matches from "../matches.js";
 import type * as seed from "../seed.js";
@@ -26,6 +29,9 @@ import type {
 declare const fullApi: ApiFromModules<{
   approvalPacks: typeof approvalPacks;
   extractSubject: typeof extractSubject;
+  findMatches: typeof findMatches;
+  generateEmbedding: typeof generateEmbedding;
+  generatePack: typeof generatePack;
   institutionReviews: typeof institutionReviews;
   matches: typeof matches;
   seed: typeof seed;

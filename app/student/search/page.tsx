@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, ClipboardCheck } from "lucide-react";
-import { useQuery } from "convex/react";
+import { ArrowLeft, ClipboardCheck, Loader2, RefreshCw } from "lucide-react";
+import { useAction, useQuery } from "convex/react";
+import { useEffect, useState } from "react";
 import { SubjectCard } from "@/components/subject-card";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
@@ -25,6 +26,41 @@ export default function StudentSearchPage() {
     resolvedHomeId ? { home_subject_id: resolvedHomeId } : "skip"
   );
   const packs = useQuery(api.approvalPacks.list, {});
+
+  const findMatches = useAction(api.findMatches.find);
+  const [matching, setMatching] = useState(false);
+  const [matchError, setMatchError] = useState<string | null>(null);
+  const [autoTriggeredFor, setAutoTriggeredFor] = useState<Id<"subjects"> | null>(null);
+
+  useEffect(() => {
+    if (!resolvedHomeId) return;
+    if (matches === undefined) return;
+    if (matches.length > 0) return;
+    if (autoTriggeredFor === resolvedHomeId) return;
+    if (matching) return;
+
+    setAutoTriggeredFor(resolvedHomeId);
+    setMatching(true);
+    setMatchError(null);
+    findMatches({ homeSubjectId: resolvedHomeId })
+      .catch((err: unknown) => {
+        setMatchError(err instanceof Error ? err.message : "Matching failed.");
+      })
+      .finally(() => setMatching(false));
+  }, [resolvedHomeId, matches, autoTriggeredFor, matching, findMatches]);
+
+  const handleRematch = async () => {
+    if (!resolvedHomeId || matching) return;
+    setMatching(true);
+    setMatchError(null);
+    try {
+      await findMatches({ homeSubjectId: resolvedHomeId });
+    } catch (err) {
+      setMatchError(err instanceof Error ? err.message : "Matching failed.");
+    } finally {
+      setMatching(false);
+    }
+  };
 
   if (subjects === undefined || utsSubjects === undefined || matches === undefined || packs === undefined) {
     return (
@@ -66,6 +102,19 @@ export default function StudentSearchPage() {
               Jump to approval pack
             </Link>
           )}
+          <button
+            type="button"
+            className="button button-secondary"
+            onClick={handleRematch}
+            disabled={matching || !resolvedHomeId}
+          >
+            {matching ? (
+              <Loader2 aria-hidden="true" size={16} className="spin" />
+            ) : (
+              <RefreshCw aria-hidden="true" size={16} />
+            )}
+            {matching ? "Matching…" : "Re-match"}
+          </button>
         </div>
 
         <section className="panel">
@@ -77,8 +126,20 @@ export default function StudentSearchPage() {
           </p>
         </section>
 
+        {matchError && (
+          <p className="muted" role="alert">
+            Matching error: {matchError}
+          </p>
+        )}
+
         <section className="stack" aria-label="Ranked subject matches">
-          {ranked.length === 0 && <p className="muted">No matches recorded for this subject yet.</p>}
+          {ranked.length === 0 && (
+            <p className="muted">
+              {matching
+                ? "Searching candidate host subjects and scoring matches…"
+                : "No matches recorded for this subject yet."}
+            </p>
+          )}
           {ranked.map((match) => {
             const host = subjectIndex.get(match.host_subject_id);
             if (!host) {

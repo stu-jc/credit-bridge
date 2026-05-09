@@ -20,6 +20,28 @@ export default function StudentDashboardPage() {
     );
   }
 
+  if (homeSubjects.length === 0) {
+    return (
+      <main className="page">
+        <div className="page-narrow stack-lg">
+          <section className="panel stack">
+            <p className="eyebrow">Student workspace</p>
+            <h1>No home subjects available yet.</h1>
+            <p className="muted">
+              Run <code>npm run seed</code> or upload a UTS subject outline from the institution dashboard to enable
+              student search.
+            </p>
+            <div className="button-row">
+              <Link className="button button-primary" href="/institution/upload">
+                Upload a subject outline
+              </Link>
+            </div>
+          </section>
+        </div>
+      </main>
+    );
+  }
+
   const defaultSubject = homeSubjects.find((s) => s.code === "31253") ?? homeSubjects[0];
 
   return (
